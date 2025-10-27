@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        ul {
+            list-style: none;
+            text-align: center;
+            background: #f2f2f7;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        ul li {
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: white;
+            background: #007aff;
+       
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        ul li a:hover {
+            background: #005ecb;
+     
+        }
+
+        @media (max-width: 768px) {
+            ul li {
+                display: flex;
+                flex-direction: column;
+                margin: 10px 0;
+
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <ul>
+        <li><a href="index.html">task-1</a></li>
+        <li><a href="todo_list.html">task-2</a></li>
+        <li><a href="5_ebolunen.html">task-3</a></li>
+        <li><a href="arrayda_idile axtarma.html">task-4</a></li>
+        <li><a href="tersyazi.html">task-5</a></li>
+    </ul>
+
+    <textarea type="text" id="a"></textarea>
+    <button onclick="basla()">OK</button>
+    <h3 id="b"></h3>
+
+    <script>
+        let a = document.getElementById('a')
+        let b = document.getElementById('b')
+        let arr = []
+        function basla() {
+            if (a.value) {
+                let d = a.value.split('').reverse(a.value).join('')
+                b.innerHTML = d
+            } else {
+                b.innerHTML = "Zəhmət olmasa yazı daxil et"
+            }
+
+        }
+    </script>
+</body>
+
+</html>

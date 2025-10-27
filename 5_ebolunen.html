@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul {
+            list-style: none;
+            text-align: center;
+            background: #f2f2f7;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        ul li {
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: white;
+            background: #007aff;
+            /* Apple mavi */
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        ul li a:hover {
+            background: #005ecb;
+            /* hover zamanı tünd mavi */
+        }
+
+        @media (max-width: 768px) {
+            ul li {
+                display: flex;
+                flex-direction: column;
+                margin: 10px 0;
+
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <ul>
+        <li><a href="index.html">task-1</a></li>
+        <li><a href="todo_list.html">task-2</a></li>
+        <li><a href="5_ebolunen.html">task-3</a></li>
+        <li><a href="arrayda_idile axtarma.html">task-4</a></li>
+        <li><a href="tersyazi.html">task-5</a></li>
+    </ul>
+    <h1 id="m">salam</h1>
+    <script>
+        let m = document.getElementById('m')
+        let arr = [10, 15, 20, 25, 30, 40, 52, 63, 78]
+
+        let kod = ''
+
+        function basla() {
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] % 5 == 0) {
+                    kod += `${arr[i]} bular bese bolunur<br>\n`
+                } else {
+                    kod += `${arr[i]} bular5 bolunmur<br>\n`
+                }
+
+            }
+            console.log(kod)
+            m.innerHTML = kod
+        }
+        basla()
+    </script>
+</body>
+
+</html>

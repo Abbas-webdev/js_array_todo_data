@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul {
+            list-style: none;
+            text-align: center;
+            background: #f2f2f7;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        ul li {
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: white;
+            background: #007aff;
+            /* Apple mavi */
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        ul li a:hover {
+            background: #005ecb;
+            /* hover zamanı tünd mavi */
+        }
+
+        @media (max-width: 768px) {
+            ul li {
+                display: flex;
+                flex-direction: column;
+                margin: 10px 0;
+
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <ul>
+        <li><a href="index.html">task-1</a></li>
+        <li><a href="todo_list.html">task-2</a></li>
+        <li><a href="5_ebolunen.html">task-3</a></li>
+        <li><a href="arrayda_idile axtarma.html">task-4</a></li>
+        <li><a href="tersyazi.html">task-5</a></li>
+    </ul>
+
+    <input type="text" id="axtar" placeholder="Ad yaz">
+    <button onclick="tap()">Tap</button>
+    <h3 id="netice"></h3>
+    <h6 id="m"></h6>
+
+    <script>
+        let axtar = document.getElementById('axtar')
+        let netice = document.getElementById('netice')
+        let m = document.getElementById('m')
+        let istifadeciler = [
+            { id: 1, ad: "Ali", yas: 25 },
+            { id: 2, ad: "Leyla", yas: 30 },
+            { id: 3, ad: "Rauf", yas: 28 },
+            { id: 4, ad: "Nigar", yas: 22 },
+            { id: 5, ad: "Vahid", yas: 27 },
+            { id: 25, ad: "Ulvi", yas: 27 },
+            { id: 17, ad: "Ramil", yas: 32 },
+            { id: 18, ad: "Nermin", yas: 22 },
+            { id: 19, ad: "Elnur", yas: 30 },
+            { id: 20, ad: "Aygun", yas: 26 },
+            { id: 21, ad: "Ruslan", yas: 29 },
+            { id: 22, ad: "Sabina", yas: 25 }
+        ]
+        /*
+        function tap() {
+            let d = axtar.value.trim()
+            let tapilan = istifadeciler.find(u => u.ad.toLowerCase() === d.toLowerCase())
+            if (tapilan) {
+                netice.innerHTML = `Tapildi: ${tapilan.ad} (${tapilan.yas} yas, ID: ${tapilan.id} )`
+
+            } else {
+                netice.innerHTML = `Tapilmadi ❌`
+            }
+        }
+        */
+        function tap() {
+            let d = axtar.value.trim().toLowerCase()
+            let tapildi = false
+
+            for (let i = 0; i < istifadeciler.length; i++) {
+                if (istifadeciler[i].ad.toLowerCase() === d) {
+                    netice.innerHTML = `Tapıldı: ${istifadeciler[i].ad} (${istifadeciler[i].yas} yaş, ID: ${istifadeciler[i].id})`
+                    tapildi = true
+                    break
+                }
+            }
+            if (!tapildi) {
+                netice.innerHTML = `Tapılmadı ❌`
+            }
+        }
+
+        /*
+        function tap(){
+            let soz = document.getElementById('axtar').value.trim()
+            let netice = istifadeciler.find( u=> u.ad.toLocaleLowerCase === soz.toLocaleLowerCase)
+
+            if(netice){
+                document.getElementById('netice').innerHTML=`Tapildi Id =${netice.id}, Ad=${netice.ad}, Yas ${netice.yas}`
+            }else{
+                document.getElementById('netice').innerHTML='Tapilmadi'
+            }
+        }
+            */
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: gray;
+        }
+
+        #container {
+            width: 100%;
+            flex-wrap: wrap;
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            padding: 30px 0;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .cart {
+            box-shadow: 0 0 5px black;
+            background-color: white;
+            width: 400px;
+            height: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-radius: 10px;
+
+        }
+
+        h1 {
+            text-align: center;
+            color: rgb(17, 64, 172);
+            margin: 30px 0;
+        }
+
+        img {
+            width: 100%;
+            height: 60%;
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: rgba(48, 103, 175, 0.777);
+            color: white;
+            padding: 10px;
+            border: none;
+        }
+
+        ul {
+            list-style: none;
+            text-align: center;
+            background: #f2f2f7;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        ul li {
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: white;
+            background: #007aff;
+         
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        ul li a:hover {
+            background: #005ecb;
+        
+        }
+
+        @media (max-width: 768px) {
+            ul li {
+                display: flex;
+                flex-direction: column;
+                margin: 10px 0;
+               
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <ul>
+        <li><a href="index.html">task-1</a></li>
+        <li><a href="todo_list.html">task-2</a></li>
+        <li><a href="5_ebolunen.html">task-3</a></li>
+        <li><a href="arrayda_idile axtarma.html">task-4</a></li>
+        <li><a href="tersyazi.html">task-5</a></li>
+    </ul>
+
+    <h1>Emlak Kartlari</h1>
+    <div id="container">
+    </div>
+
+    <script>
+        const container = document.getElementById('container')
+        const sekiller = [
+            "https://www.rewariproperties.com/public/uploads/newsphotos/advantages-of-living-in-a-villa.jpg",
+            "https://www.hekimyapi.com/img/2015/08/apartman-ordu-01.jpg",
+            "https://foyr.com/learn/wp-content/uploads/2019/03/best-home-garden-ideas.png",
+            "https://ustagroup.az/images/Layiheler/ozel-sektor/exteryer/Kotec-taxta-evler/taxta-ev/15825877_1455437011186061_5972719353237771555_n.jpg",
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Studio_apartment.webp/1200px-Studio_apartment.webp.png",
+            "https://loveincorporated.blob.core.windows.net/contentimages/gallery/c70b0816-7890-41d9-a7d0-39173c18bff6-12-incredible-homes-by-the-sea-laguna-beach-house-ext.jpg",
+            "https://i.ytimg.com/vi/8dj1k2uxWdI/maxresdefault.jpg",
+            "https://i.pinimg.com/736x/22/1c/61/221c6131f6e2b0eca8e5dd1c379d3663.jpg",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRovqo0ZvmJlu9VQNBDqHiedkInlI4gGJmAfA&s",
+            "https://news.artnet.com/app/news-upload/2014/10/jk-rowling-hagrids-hut.jpg",
+            "https://dropinblog.net/cdn-cgi/image/fit=scale-down,width=1140/34246798/files/featured/Mountain_House_-_Between_Dream__amp__Reality.png",
+            "https://images.mansionglobal.com/im-58747513?width=1280&size=1.7777777777777777"
+        ]
+        const home = ["Villa", "Mənzil", "Penthouse", "Bağ evi", "Kottec", "Studia tipli ev", "Dəniz mənzərəli mənzil", "Duplex", "Triplex", "Ofis otağı", "Daxma", "Dağ evi"]
+        const located = ["Bakı, Xətai", "Bakı, Nərimanov", "Bakı, Yasamal", "Bakı, Səbail", "Bakı, Binəqədi", "Gəncə, City Center", "Sumqayıt, 9-cu mikrorayon", "Qəbələ, Mərkəz", "Şamaxı, Dağlıq ərazi", "Lənkəran, Dəniz kənarı", "Quba, Qonaqkənd yolu", "Naftalan, Sanatoriya zonası"]
+        const cost = [500000, 350000, 420000, 280000, 750000, 610000, 890000, 450000, 320000, 670000, 560000, 980000]
+        const area = ["Area:250 m²", "Area:180 m²", "Area:320 m²", "Area:150 m²", "Area:200 m²", "Area:275 m²", "Area:400 m²", "Area:220 m²", "Area:350 m²", "Area:300 m²", "Area:260 m²", "Area:500 m²"]
+        const rooms = ["Room: 5", "Room: 2", "Room: 3", "Room: 4", "Room: 6", "Room: 3", "Room: 2", "Room: 5", "Room: 4", "Room: 7", "Room: 3", "Room: 1"]
+        const floor = ["Floor: 2", "Floor: 6", "Floor: 12", "Floor: 4", "Floor: 8", "Floor: 3", "Floor: 9", "Floor: 5", "Floor: 7", "Floor: 10", "Floor: 1", "Floor: 11"]
+        const balkon = ["balkon:yes", "balkon:no", "balkon:yes", "balkon:yes", "balkon:no", "balkon:yes", "balkon:no", "balkon:yes", "balkon:no", "balkon:yes", "balkon:yes", "balkon:no"]
+        for (let i = 0; i < sekiller.length; i++) {
+            container.innerHTML += `
+            <div class = "cart">
+               <img src = "${sekiller[i]}" />
+               <h3>${home[i]}</h3>
+                <p>${located[i]}</p>
+                <h4>AZN ${cost[i]}₼</h4>
+                <p>${area[i]}</p>
+                <p>${rooms[i]}</p>
+                <p>${floor[i]}</p>
+                <p>${balkon[i]}</p>
+                <button>View Detalis</button>
+            </div>`
+        }
+    </script>
+</body>
+
+</html>
